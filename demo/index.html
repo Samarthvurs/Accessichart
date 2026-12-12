@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessichart: accessible bar and line charts</title>
+    <meta
+      name="description"
+      content="A zero-dependency TypeScript library for bar and line charts that screen-reader, keyboard-only, low-vision and color-blind users can fully use."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <p class="brand">Accessichart</p>
+        <nav aria-label="Sections">
+          <ul class="nav-list">
+            <li><a href="#try">Try it</a></li>
+            <li><a href="#compare">Before and after</a></li>
+            <li><a href="#keyboard">Keyboard</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#report">Report</a></li>
+            <li><a href="#statement">Accessibility statement</a></li>
+          </ul>
+        </nav>
+        <div class="field inline">
+          <label for="site-theme">Site theme</label>
+          <select id="site-theme">
+            <option value="auto">Match my system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="high-contrast">High contrast</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Charts everyone can read</h1>
+        <p class="lead">
+          Most web charts are silent to screen readers and unreachable by keyboard. Accessichart
+          turns your data into bar and line charts with a text summary, arrow-key navigation, spoken
+          data points, a data table and patterns that do not rely on color.
+        </p>
+        <p class="links">
+          <a href="https://www.npmjs.com/package/accessichart">Accessichart on npm</a>
+          <a href="https://github.com/YOUR-GITHUB-USERNAME/accessichart">Source code on GitHub</a>
+        </p>
+        <div id="hero-chart" class="chart-slot"></div>
+        <p class="hint">
+          Tab to the chart and use the arrow keys, or press S for the summary and T for the data
+          table.
+        </p>
+      </section>
+
+      <section id="try" class="wrap" aria-labelledby="try-title" tabindex="-1">
+        <h2 id="try-title">Try it</h2>
+        <form class="controls" id="controls" aria-describedby="controls-note">
+          <p id="controls-note" class="note">Changes apply as soon as you make them.</p>
+          <fieldset>
+            <legend>Chart type</legend>
+            <div class="radio">
+              <input type="radio" id="type-line" name="type" value="line" checked />
+              <label for="type-line">Line</label>
+            </div>
+            <div class="radio">
+              <input type="radio" id="type-bar" name="type" value="bar" />
+              <label for="type-bar">Bar</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="dataset">Data set</label>
+            <select id="dataset"></select>
+          </div>
+          <div class="field">
+            <label for="series-count">Number of series</label>
+            <select id="series-count">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chart-theme">Chart theme</label>
+            <select id="chart-theme">
+              <option value="auto">Match the site</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="high-contrast">High contrast</option>
+            </select>
+          </div>
+          <div class="checkbox">
+            <input type="checkbox" id="direct-labels" />
+            <label for="direct-labels">Direct labels</label>
+          </div>
+        </form>
+        <div id="try-chart" class="chart-slot"></div>
+      </section>
+
+      <section id="compare" class="wrap" aria-labelledby="compare-title" tabindex="-1">
+        <h2 id="compare-title">Before and after</h2>
+        <p>
+          The same sample data, drawn first the way many charts are built and then with
+          Accessichart.
+        </p>
+        <div class="compare-grid">
+          <article class="compare-card" aria-labelledby="before-title">
+            <h3 id="before-title">Before: a typical chart</h3>
+            <div id="baseline" class="baseline"></div>
+            <h4>What assistive technology gets</h4>
+            <ul>
+              <li>An SVG with no role and no name, so there is nothing meaningful to announce.</li>
+              <li>Values only appear in a hover tooltip, so keyboard users cannot reach them.</li>
+              <li>
+                Series are told apart by color alone, and the labels are light grey and small.
+              </li>
+            </ul>
+          </article>
+          <article class="compare-card" aria-labelledby="after-title">
+            <h3 id="after-title">After: Accessichart</h3>
+            <div id="after-chart" class="chart-slot"></div>
+            <h4>What assistive technology gets</h4>
+            <ul>
+              <li>
+                A figure named by the title, with a plain-language summary as its description.
+              </li>
+              <li>One tab stop with arrow-key navigation and a spoken announcement per point.</li>
+              <li>Patterns, dashes and marker shapes on top of color, and a full data table.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">
+          Recorded screen-reader output for both charts will be added from the manual audit. See the
+          <a href="#report">accessibility report</a>.
+        </p>
+      </section>
+
+      <section id="keyboard" class="wrap" aria-labelledby="keyboard-title" tabindex="-1">
+        <h2 id="keyboard-title">Keyboard guide</h2>
+        <div id="keyboard-table"></div>
+      </section>
+
+      <section id="install" class="wrap" aria-labelledby="install-title" tabindex="-1">
+        <h2 id="install-title">Install and use</h2>
+        <pre><code>npm install accessichart</code></pre>
+        <pre><code>import { createChart } from "accessichart";
+
+createChart(document.getElementById("chart"), {
+  type: "line",
+  title: "Support cases per month, 2026",
+  xLabel: "Month",
+  yLabel: "Cases",
+  unit: "cases",
+  series: [
+    { name: "North", values: [{ x: "Jan", y: 310 }, { x: "Feb", y: 375 }] },
+  ],
+});</code></pre>
+      </section>
+
+      <section id="report" class="wrap" aria-labelledby="report-title" tabindex="-1">
+        <h2 id="report-title">Accessibility report</h2>
+        <p>
+          Automated results come from the Playwright and axe-core suite that runs on every push.
+          Manual results come from the author's screen-reader and keyboard audit.
+        </p>
+        <div id="report-table"></div>
+      </section>
+
+      <section id="statement" class="wrap" aria-labelledby="statement-title" tabindex="-1">
+        <h2 id="statement-title">Accessibility statement</h2>
+        <p>
+          <strong>Conformance target:</strong> WCAG 2.2 level AA, for both the library's charts and
+          this site.
+        </p>
+        <h3>What was tested</h3>
+        <ul>
+          <li>
+            Automated: axe-core on this site in light, dark and high-contrast themes, in chart and
+            table views, at 1280 and 320 CSS pixels wide.
+          </li>
+          <li>
+            Automated: unit and DOM tests of the keyboard model, announcements, summary text, table
+            structure and color contrast of every theme token.
+          </li>
+          <li>
+            Manual: screen-reader, keyboard-only, zoom, color-vision and reduced-motion checks,
+            recorded in the audit report.
+          </li>
+        </ul>
+        <h3>Known limitations</h3>
+        <ul>
+          <li>Only bar and line charts, with at most 4 series and 200 points each.</li>
+          <li>
+            Text is in English only; all strings live in one file so translations can be added.
+          </li>
+          <li>
+            Touch-screen exploration of individual points is not supported yet; the summary and data
+            table work on touch devices.
+          </li>
+          <li>
+            The plot uses the ARIA application role so screen readers pass arrow keys to it. Support
+            for this varies, and the manual audit records how each tested screen reader behaves.
+          </li>
+        </ul>
+        <h3>Feedback</h3>
+        <p>
+          If something does not work for you, please
+          <a href="https://github.com/YOUR-GITHUB-USERNAME/accessichart/issues/new"
+            >open an issue on GitHub</a
+          >
+          and include your browser and assistive technology.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Accessichart is open source under the MIT license.</p>
+      </div>
+    </footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

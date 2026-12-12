@@ -1,0 +1,327 @@
+/* Demo site styles. Colors reuse the library's checked tokens; see docs/contrast.md. */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --text: #1a1a1a;
+  --muted: #4d4d4d;
+  --link: #0b57d0;
+  --border: #6b6b6b;
+  --focus: #1a1a1a;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --link: #8ab4f8;
+  --border: #8f8f8f;
+  --focus: #f2f2f2;
+  color-scheme: dark;
+}
+[data-theme="high-contrast"] {
+  --bg: #000000;
+  --surface: #000000;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --link: #ffe14d;
+  --border: #ffffff;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --text: #f2f2f2;
+    --muted: #bdbdbd;
+    --link: #8ab4f8;
+    --border: #8f8f8f;
+    --focus: #f2f2f2;
+    color-scheme: dark;
+  }
+}
+@media (prefers-contrast: more) {
+  [data-theme="auto"] {
+    --bg: #000000;
+    --surface: #000000;
+    --text: #ffffff;
+    --muted: #ffffff;
+    --link: #ffe14d;
+    --border: #ffffff;
+    --focus: #ffffff;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+}
+.wrap {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+main:focus,
+section:focus {
+  outline: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+h2 {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  color: var(--link);
+  border: 2px solid var(--focus);
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.brand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.lead {
+  font-size: 1.125rem;
+  max-width: 65ch;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.hint,
+.note {
+  color: var(--muted);
+}
+.chart-slot {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin: 1rem 0;
+}
+.controls .note {
+  flex-basis: 100%;
+  margin: 0;
+}
+fieldset {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+legend {
+  padding: 0 0.25rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.field.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+.radio,
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+}
+select,
+input[type="radio"],
+input[type="checkbox"] {
+  font: inherit;
+  accent-color: var(--link);
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+}
+.compare-card {
+  min-width: 0;
+}
+
+/* The deliberately naive "before" chart. Its low contrast is intentional. */
+.baseline {
+  position: relative;
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.baseline-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.baseline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: #aaaaaa;
+  font-size: 0.75rem;
+}
+.baseline-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+}
+.baseline-tooltip {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: #333333;
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+pre {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9375rem;
+}
+
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+.data-table caption {
+  text-align: start;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+.data-table thead th {
+  border-bottom-width: 2px;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

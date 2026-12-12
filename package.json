@@ -48,9 +48,12 @@
     "test:a11y": "echo \"a11y suite arrives in M4/M5\" && exit 0",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.node.json",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.demo.json",
     "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build",
-    "docs:contrast": "tsx scripts/contrast-report.ts && prettier --write docs/contrast.md"
+    "docs:contrast": "tsx scripts/contrast-report.ts && prettier --write docs/contrast.md",
+    "demo:dev": "vite",
+    "demo:build": "vite build",
+    "demo:preview": "vite preview"
   },
   "publishConfig": {
     "access": "public"

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "resolveJsonModule": true,
+    "paths": { "accessichart": ["./src/index.ts"] }
+  },
+  "include": ["src", "demo/src"]
+}
