@@ -11,6 +11,14 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
+    rolldownOptions: {
+      input: {
+        main: resolve(import.meta.dirname, "demo/index.html"),
+        // Minimal pages with the same data, used only to measure before-and-after scores.
+        baseline: resolve(import.meta.dirname, "demo/fixtures/baseline.html"),
+        accessible: resolve(import.meta.dirname, "demo/fixtures/accessible.html"),
+      },
+    },
   },
   server: { port: 5173, strictPort: true },
   preview: { port: 4173, strictPort: true },

@@ -45,7 +45,7 @@
     "build": "tsup",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:a11y": "echo \"a11y suite arrives in M4/M5\" && exit 0",
+    "test:a11y": "playwright test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.demo.json",
@@ -53,7 +53,8 @@
     "docs:contrast": "tsx scripts/contrast-report.ts && prettier --write docs/contrast.md",
     "demo:dev": "vite",
     "demo:build": "vite build",
-    "demo:preview": "vite preview"
+    "demo:preview": "vite preview",
+    "audit:lighthouse": "node scripts/lighthouse.mjs"
   },
   "publishConfig": {
     "access": "public"

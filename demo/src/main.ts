@@ -1,5 +1,6 @@
 import { createChart, type ChartController, type ThemeName } from "accessichart";
 import results from "../../docs/audit/automated-results.json";
+import lighthouse from "../../docs/audit/lighthouse.json";
 import keyboardDoc from "../../docs/keyboard.md?raw";
 import { renderBaseline } from "./baseline";
 import { dataSets, withSeries, type DataSet } from "./data";
@@ -154,6 +155,11 @@ byId("report-table").appendChild(
         "axe-core violations",
         axe ? String(axe.baselineViolations) : notRun,
         axe ? `${String(axe.siteViolations)} across ${String(axe.scans)} scans` : notRun,
+      ],
+      [
+        `Lighthouse accessibility score (fixture pages, Lighthouse ${lighthouse.lighthouseVersion})`,
+        String(lighthouse.baseline.score),
+        String(lighthouse.accessible.score),
       ],
       ["Screen-reader tasks completed (of 6)", pending, pending],
       ["Keyboard tasks completed (of 6)", pending, pending],

@@ -1,0 +1,19 @@
+{
+  "measuredAt": "2026-12-12",
+  "baseline": {
+    "url": "http://localhost:4173/fixtures/baseline.html",
+    "score": 86,
+    "failedAudits": ["color-contrast"]
+  },
+  "lighthouseVersion": "12.8.2",
+  "accessible": {
+    "url": "http://localhost:4173/fixtures/accessible.html",
+    "score": 100,
+    "failedAudits": []
+  },
+  "demo": {
+    "url": "http://localhost:4173/",
+    "score": 96,
+    "failedAudits": ["color-contrast"]
+  }
+}

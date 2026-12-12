@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Comparison fixture: typical chart, used to measure Lighthouse and axe scores."
+    />
+    <title>Comparison fixture: typical chart</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../src/styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Comparison fixture: typical chart</h1>
+      <p>Identical sample data in both fixtures. Only the chart differs.</p>
+      <div id="chart" class="baseline-host"></div>
+    </main>
+    <script type="module">
+      import { renderBaseline } from "../src/baseline";
+      import { dataSets, withSeries } from "../src/data";
+      const set = dataSets[0];
+      renderBaseline(document.getElementById("chart"), withSeries(set, 3).series);
+    </script>
+  </body>
+</html>
