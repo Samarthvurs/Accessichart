@@ -21,5 +21,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - `ChartDataError` with messages that name the series and point involved.
 - ESM and CommonJS builds, TypeScript declarations and a standalone `styles.css`. No runtime dependencies.
 
-[Unreleased]: https://github.com/YOUR-GITHUB-USERNAME/accessichart/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/YOUR-GITHUB-USERNAME/accessichart/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Samarthvurs/Accessichart/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Samarthvurs/Accessichart/releases/tag/v0.1.0

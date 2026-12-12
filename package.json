@@ -10,13 +10,13 @@
     "svg",
     "screen-reader"
   ],
-  "homepage": "https://YOUR-GITHUB-USERNAME.github.io/accessichart/",
+  "homepage": "https://samarthvurs.github.io/Accessichart/",
   "bugs": {
-    "url": "https://github.com/YOUR-GITHUB-USERNAME/accessichart/issues"
+    "url": "https://github.com/Samarthvurs/Accessichart/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/accessichart.git"
+    "url": "git+https://github.com/Samarthvurs/Accessichart.git"
   },
   "license": "MIT",
   "author": "Samarth",

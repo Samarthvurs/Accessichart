@@ -3,10 +3,10 @@
 Zero-dependency TypeScript library for bar and line charts that screen-reader, keyboard-only, low-vision and color-blind users can fully use.
 
 [![npm version](https://img.shields.io/npm/v/accessichart.svg)](https://www.npmjs.com/package/accessichart)
-[![CI](https://github.com/YOUR-GITHUB-USERNAME/accessichart/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-GITHUB-USERNAME/accessichart/actions/workflows/ci.yml)
+[![CI](https://github.com/Samarthvurs/Accessichart/actions/workflows/ci.yml/badge.svg)](https://github.com/Samarthvurs/Accessichart/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo](https://YOUR-GITHUB-USERNAME.github.io/accessichart/)**
+**[Live demo](https://samarthvurs.github.io/Accessichart/)**
 
 ![A grouped bar chart of support cases per month for four regions. Each region has its own fill: solid, diagonal stripes, dots and crosshatch, repeated in the legend below the chart.](docs/audit/screenshots/bar-patterns-light.png)
 
@@ -129,7 +129,7 @@ Only combinations that have actually been tested are listed.
 
 ## Contributing and reporting accessibility issues
 
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If a chart does not work with your browser or assistive technology, please [open an issue](https://github.com/YOUR-GITHUB-USERNAME/accessichart/issues/new) and say which browser, screen reader or other tool you use. Security issues: see [SECURITY.md](SECURITY.md).
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If a chart does not work with your browser or assistive technology, please [open an issue](https://github.com/Samarthvurs/Accessichart/issues/new) and say which browser, screen reader or other tool you use. Security issues: see [SECURITY.md](SECURITY.md).
 
 ## License
 
