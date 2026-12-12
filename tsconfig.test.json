@@ -1,14 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": [
-      "vitest/globals",
-      "node"
-    ]
+    "types": ["vitest/globals", "node"]
   },
-  "include": [
-    "src",
-    "tests/unit",
-    "tests/a11y"
-  ]
+  "include": ["src", "tests/unit", "tests/a11y"]
 }
