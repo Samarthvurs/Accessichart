@@ -1,5 +1,98 @@
 {
-  "generatedBy": "tests/a11y (Playwright + axe-core). Overwritten on every run of npm run test:a11y.",
-  "measuredAt": null,
-  "axe": null
+  "generatedBy": "tests/a11y/axe.spec.ts (Playwright + axe-core). Overwritten on every run of npm run test:a11y.",
+  "measuredAt": "2026-12-12",
+  "axe": {
+    "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"],
+    "scans": 12,
+    "siteViolations": 0,
+    "baselineViolations": 1,
+    "baselineNodes": 3,
+    "baselineRules": ["color-contrast"],
+    "details": [
+      {
+        "theme": "light",
+        "view": "chart",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "light",
+        "view": "table",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "dark",
+        "view": "chart",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "dark",
+        "view": "table",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "high-contrast",
+        "view": "chart",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "high-contrast",
+        "view": "table",
+        "width": 1280,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "light",
+        "view": "chart",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "light",
+        "view": "table",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "dark",
+        "view": "chart",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "dark",
+        "view": "table",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "high-contrast",
+        "view": "chart",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      },
+      {
+        "theme": "high-contrast",
+        "view": "table",
+        "width": 320,
+        "violations": 0,
+        "rules": []
+      }
+    ]
+  }
 }
