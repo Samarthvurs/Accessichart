@@ -2,6 +2,22 @@
   "name": "accessichart",
   "version": "0.1.0",
   "description": "Zero-dependency accessible bar and line charts as SVG, usable by screen-reader, keyboard-only, low-vision and color-blind users.",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "charts",
+    "wcag",
+    "svg",
+    "screen-reader"
+  ],
+  "homepage": "https://YOUR-GITHUB-USERNAME.github.io/accessichart/",
+  "bugs": {
+    "url": "https://github.com/YOUR-GITHUB-USERNAME/accessichart/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/accessichart.git"
+  },
   "license": "MIT",
   "author": "Samarth",
   "type": "module",
@@ -30,14 +46,6 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "keywords": [
-    "accessibility",
-    "a11y",
-    "charts",
-    "wcag",
-    "svg",
-    "screen-reader"
-  ],
   "engines": {
     "node": ">=18"
   },
@@ -49,7 +57,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.demo.json",
-    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:a11y",
     "docs:contrast": "tsx scripts/contrast-report.ts && prettier --write docs/contrast.md",
     "demo:dev": "vite",
     "demo:build": "vite build",
