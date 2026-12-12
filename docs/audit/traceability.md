@@ -1,30 +1,30 @@
 # Requirement traceability
 
-Every functional requirement maps to an automated test or a manual check in [report.md](report.md). Status is updated at the end of each milestone.
+Every functional requirement maps to at least one automated test, and to a manual check in [report.md](report.md) where a human is needed. Unit and DOM tests are in `tests/unit`, browser tests in `tests/a11y`.
 
-| ID    | Requirement (short)                             | Milestone | Verified by                                                         | Status                               |
-| ----- | ----------------------------------------------- | --------- | ------------------------------------------------------------------- | ------------------------------------ |
-| FR-1  | Bar and line charts render as inline SVG        | M2        | TBD                                                                 | Planned                              |
-| FR-2  | Responsive; reflows at 200% zoom and 320 px     | M2        | TBD                                                                 | Planned                              |
-| FR-3  | Axis labels and units; no overlapping ticks     | M2        | TBD                                                                 | Planned                              |
-| FR-4  | Patterns, dashes and markers distinguish series | M2        | TBD                                                                 | Planned                              |
-| FR-5  | Optional direct labels                          | M2        | TBD                                                                 | Planned                              |
-| FR-6  | Single tab stop                                 | M3        | TBD                                                                 | Planned                              |
-| FR-7  | Arrow keys move between points and series       | M3        | TBD                                                                 | Planned                              |
-| FR-8  | Home, End, Page Up, Page Down                   | M3        | TBD                                                                 | Planned                              |
-| FR-9  | S repeats summary, T toggles table              | M3        | TBD                                                                 | Planned                              |
-| FR-10 | Escape returns to container, keeps position     | M3        | TBD                                                                 | Planned                              |
-| FR-11 | Focus indicator 3:1 and never clipped           | M3        | TBD                                                                 | Planned                              |
-| FR-12 | Group or figure role, name, aria-describedby    | M3        | TBD                                                                 | Planned                              |
-| FR-13 | Polite live-region point announcements          | M3        | TBD                                                                 | Planned                              |
-| FR-14 | Summary present in accessibility tree           | M3        | TBD                                                                 | Planned                              |
-| FR-15 | Decorative SVG hidden from AT                   | M3        | TBD                                                                 | Planned                              |
-| FR-16 | Toggle button with aria-pressed; semantic table | M3        | TBD                                                                 | Planned                              |
-| FR-17 | Table holds all values and units                | M3        | TBD                                                                 | Planned                              |
-| FR-18 | Toggle keeps focus and announces change         | M3        | TBD                                                                 | Planned                              |
-| FR-19 | light, dark, high-contrast themes; auto default | M2        | TBD                                                                 | Planned                              |
-| FR-20 | 4.5:1 text and 3:1 graphics in every theme      | M2        | TBD                                                                 | Planned                              |
-| FR-21 | No animation with reduced motion                | M2        | TBD                                                                 | Planned                              |
-| FR-22 | Clear validation errors                         | M2        | TBD                                                                 | Planned                              |
-| FR-23 | update() and destroy() without leaks            | M1        | tests/unit/createChart.test.ts (destroy cleanup; full update in M2) | Partial                              |
-| FR-24 | Zero runtime deps; ESM, CJS and .d.ts           | M1        | `npm run build` output; package.json has no `dependencies`          | Done (CI check for deps added in M6) |
+| ID    | Requirement                                                 | Automated tests                                                                                                      | Manual check               | Status               |
+| ----- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------------------- |
+| FR-1  | Bar and line charts as inline SVG                           | `render.test.ts` "rendering (FR-1)"                                                                                  |                            | Done                 |
+| FR-2  | Responsive; reflows at 200% zoom and 320 px                 | `visual.spec.ts` reflow at 640 and 320 px, 200% text, text spacing; `render.test.ts` ResizeObserver                  | report.md section 5        | Done, manual pending |
+| FR-3  | Axis labels and units; ticks never overlap                  | `scales.test.ts` "thinLabels"; `render.test.ts` "tick labels never overlap", axis headings                           |                            | Done                 |
+| FR-4  | Patterns, dashes and markers, repeated in legend            | `render.test.ts` "no information by color alone"; `visual.spec.ts` patterns, forced colors                           | report.md section 6        | Done, manual pending |
+| FR-5  | Optional direct labels                                      | `render.test.ts` "direct labels (FR-5)"                                                                              |                            | Done                 |
+| FR-6  | Single tab stop                                             | `a11y-dom.test.ts` "single tab stop"; `keyboard.spec.ts` Tab order                                                   | report.md section 4        | Done, manual pending |
+| FR-7  | Left/Right points, Up/Down series                           | `keyboard.test.ts`; `a11y-dom.test.ts`; `keyboard.spec.ts`                                                           | report.md sections 3 and 4 | Done, manual pending |
+| FR-8  | Home, End, Page Up, Page Down                               | `keyboard.test.ts` jumps; `keyboard.spec.ts`                                                                         | report.md section 4        | Done, manual pending |
+| FR-9  | S summary, T table                                          | `keyboard.test.ts`; `a11y-dom.test.ts`; `keyboard.spec.ts`                                                           | report.md section 3        | Done, manual pending |
+| FR-10 | Escape keeps focus and position                             | `a11y-dom.test.ts` Escape; `keyboard.spec.ts` Escape                                                                 | report.md section 4        | Done, manual pending |
+| FR-11 | Focus indicator 3:1, never clipped                          | `a11y-dom.test.ts` focus ring; `keyboard.spec.ts` ring inside chart bounds and color; `contrast.test.ts` focus token | report.md section 4        | Done, manual pending |
+| FR-12 | Figure role, name, aria-describedby                         | `a11y-dom.test.ts` "roles and names"                                                                                 | report.md section 3        | Done, manual pending |
+| FR-13 | Polite live-region announcements                            | `summary.test.ts` pointAnnouncement; `a11y-dom.test.ts` announcements; `keyboard.spec.ts`                            | report.md section 3        | Done, manual pending |
+| FR-14 | Summary always in the accessibility tree, visible on demand | `a11y-dom.test.ts` "summary (FR-14)"; `summary.test.ts`                                                              | report.md section 3        | Done, manual pending |
+| FR-15 | Decorative SVG hidden from AT                               | `render.test.ts` "decorative SVG"; `a11y-dom.test.ts`                                                                | report.md section 3        | Done, manual pending |
+| FR-16 | Toggle button with aria-pressed; semantic table             | `a11y-dom.test.ts` "data table"; `axe.spec.ts` table view                                                            | report.md section 3        | Done, manual pending |
+| FR-17 | Table has all values and units                              | `a11y-dom.test.ts` table cells and headers                                                                           |                            | Done                 |
+| FR-18 | Toggle keeps focus, change announced                        | `a11y-dom.test.ts`; `keyboard.spec.ts` T and Enter                                                                   | report.md section 3        | Done, manual pending |
+| FR-19 | Light, dark, high-contrast; auto follows preferences        | `render.test.ts` themes; `visual.spec.ts` themes and auto                                                            |                            | Done                 |
+| FR-20 | 4.5:1 text, 3:1 graphics in every theme                     | `contrast.test.ts` every token; `axe.spec.ts` color-contrast in 3 themes                                             | report.md section 7        | Done, manual pending |
+| FR-21 | No animation with reduced motion                            | `visual.spec.ts` reduced motion (the library has no animation at all)                                                | report.md section 8        | Done, manual pending |
+| FR-22 | Clear validation errors                                     | `validate.test.ts`                                                                                                   |                            | Done                 |
+| FR-23 | update() and destroy() without leaks                        | `render.test.ts` update and destroy; `a11y-dom.test.ts` destroy removes listeners                                    |                            | Done                 |
+| FR-24 | Zero runtime deps; ESM, CJS and .d.ts                       | `npm run build`; `npm pack --dry-run`; clean-folder install check (see CHANGELOG release checklist)                  |                            | Done                 |
