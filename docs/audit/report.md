@@ -22,7 +22,7 @@
 
 | Layer                       | Tool                      | Result                                                                                                                         |
 | --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Unit and DOM                | Vitest with jsdom         | TODO: paste the count from `npm test` on the day of the audit                                                                  |
+| Unit and DOM                | Vitest with jsdom         | 134 tests in 8 files, all passing (2026-12-13)                                                                                 |
 | Accessibility rules         | Playwright with axe-core  | 0 violations in 12 scans: 3 themes x 2 views x 2 widths (1280 and 320 CSS px)                                                  |
 | Keyboard, in a real browser | Playwright                | Tab order, arrows, Home, End, Page Up, S, T, Escape, focus ring geometry, skip link: all pass                                  |
 | Layout                      | Playwright                | No horizontal scrolling at 640 and 320 CSS px; 200% text; WCAG text-spacing overrides; forced colors; reduced motion: all pass |
