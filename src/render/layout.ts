@@ -16,6 +16,8 @@ export interface Layout {
   /** Pixel size of tick and label text, used for spacing decisions. */
   textPx: number;
   plot: { left: number; top: number; right: number; bottom: number };
+  /** Baseline y of the x tick labels, below any room kept for negative bar value labels. */
+  xTickY: number;
   categories: string[];
   x: BandScale;
   y: (value: number) => number;
@@ -51,7 +53,9 @@ export function computeLayout({ options, width, fontPx, formatY, formatX }: Layo
   // Vertical space: y heading above the plot, x tick labels and x heading below.
   const barValueRoom = isBar && wantDirect ? textPx * 1.4 : 0;
   const top = EDGE_PAD + (yHeading ? textPx * 2 : textPx * 0.75) + barValueRoom;
-  const bottom = height - EDGE_PAD - textPx * 1.6 - (options.xLabel ? textPx * 1.8 : 0);
+  // Negative bars put their value label under the bar, so keep a row free above the x ticks.
+  const belowRoom = isBar && wantDirect && min < 0 ? textPx * 1.4 : 0;
+  const bottom = height - EDGE_PAD - textPx * 1.6 - (options.xLabel ? textPx * 1.8 : 0) - belowRoom;
   const plotHeight = Math.max(40, bottom - top);
 
   const tickCount = Math.max(2, Math.floor(plotHeight / (textPx * 3)));
@@ -75,6 +79,7 @@ export function computeLayout({ options, width, fontPx, formatY, formatX }: Layo
     height,
     textPx,
     plot: { left, top, right, bottom: top + plotHeight },
+    xTickY: top + plotHeight + belowRoom + textPx * 1.3,
     categories,
     x: bandScale(categories.length, [left, right], isBar ? 0.2 : 0),
     y: linearScale(domain, [top + plotHeight, top]),

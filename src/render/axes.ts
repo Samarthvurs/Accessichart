@@ -53,7 +53,7 @@ export function drawXAxis(doc: Document, g: SVGGElement, L: Layout, options: Cha
 
   const widths = L.categories.map((c) => estimateTextWidth(c, L.textPx));
   const shown = thinLabels(widths, L.x.step, L.textPx);
-  const labelY = r(plot.bottom + L.textPx * 1.3);
+  const labelY = r(L.xTickY);
   const maxRight = L.width - EDGE_PAD;
   for (const i of shown) {
     const label = L.categories[i] ?? "";
