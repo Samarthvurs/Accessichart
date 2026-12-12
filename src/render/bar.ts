@@ -8,6 +8,11 @@ import { r, svgEl, svgText } from "./svg";
 export const BAR_GAP = 2;
 const RADIUS = 4;
 
+/** Width of one bar when `seriesCount` bars share a band. */
+export function barWidth(L: Layout, seriesCount: number): number {
+  return Math.max(1, (L.x.bandwidth - BAR_GAP * (seriesCount - 1)) / seriesCount);
+}
+
 /**
  * A bar anchored square at the baseline with rounded corners only at the data end.
  * Negative values grow downward with the rounded end at the bottom.
@@ -37,7 +42,7 @@ export function drawBars(
   formatY: Formatter,
 ): void {
   const k = options.series.length;
-  const barW = Math.max(1, (L.x.bandwidth - BAR_GAP * (k - 1)) / k);
+  const barW = barWidth(L, k);
   const base = L.y(0);
 
   options.series.forEach((s, si) => {
