@@ -193,6 +193,8 @@ legend {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .field.inline {
   flex-direction: row;
@@ -220,6 +222,7 @@ input[type="checkbox"] {
 }
 select {
   min-height: 44px;
+  width: 100%;
   max-width: 100%;
   padding: 0.25rem 0.5rem;
   color: var(--text);
@@ -300,6 +303,7 @@ code {
 }
 .data-table th,
 .data-table td {
+  overflow-wrap: anywhere;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--border);
   text-align: start;
