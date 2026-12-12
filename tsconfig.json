@@ -15,7 +15,7 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "types": ["vitest/globals"]
+    "types": []
   },
-  "include": ["src", "tests/unit"]
+  "include": ["src"]
 }
