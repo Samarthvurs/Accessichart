@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   check:
+    name: Lint, types, unit tests, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,4 +23,55 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      # The Playwright + axe accessibility job is added in M4/M5.
+      - name: Package contains only dist, README and LICENSE
+        run: npm pack --dry-run --json | node -e "const f=JSON.parse(require('fs').readFileSync(0,'utf8'))[0].files.map(x=>x.path);const bad=f.filter(p=>!/^(dist\/|README\.md$|LICENSE$|package\.json$)/.test(p));if(bad.length){console.error('Unexpected files:',bad);process.exit(1)}console.log(f.join('\n'))"
+      - name: No runtime dependencies
+        run: node -e "const p=require('./package.json');if(p.dependencies&&Object.keys(p.dependencies).length){console.error(p.dependencies);process.exit(1)}"
+
+  a11y:
+    name: Accessibility tests (Playwright + axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Fails the build on any axe violation or failing keyboard/layout test.
+      - run: npm run test:a11y
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-results
+          path: |
+            docs/audit/automated-results.json
+            docs/audit/screenshots/
+            test-results/
+          retention-days: 14
+
+  pages:
+    name: Deploy demo to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, a11y]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run demo:build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
