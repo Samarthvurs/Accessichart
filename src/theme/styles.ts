@@ -41,7 +41,22 @@ export const STYLES = `/* accessichart - generated from src/theme/tokens.ts. All
 .ac-chart *,.ac-chart *::before,.ac-chart *::after{box-sizing:inherit}
 .ac-title{margin:0 0 0.25em;font-size:1.125em;font-weight:600}
 .ac-description{margin:0 0 0.5em;color:var(--ac-muted)}
-.ac-plot{position:relative;width:100%}
+.ac-chart [hidden]{display:none!important}
+.ac-toolbar{display:flex;flex-wrap:wrap;gap:0.5em;margin:0 0 0.5em}
+.ac-btn{min-width:44px;min-height:44px;padding:0.375em 0.875em;font:inherit;color:var(--ac-text);background:var(--ac-bg);border:1px solid var(--ac-axis);border-radius:6px;cursor:pointer}
+.ac-btn[aria-pressed="true"],.ac-btn[aria-expanded="true"]{border-width:2px;font-weight:600;text-decoration:underline;text-underline-offset:0.2em}
+.ac-btn:focus-visible,.ac-plot:focus-visible,.ac-table-wrap:focus-visible{outline:3px solid var(--ac-focus);outline-offset:2px}
+.ac-summary{margin:0 0 0.75em;max-width:70ch}
+.ac-plot{position:relative;width:100%;border-radius:4px}
+.ac-readout{min-height:1.4em;margin:0.25em 0 0;color:var(--ac-text);font-size:0.875em}
+.ac-focus-halo{stroke:var(--ac-bg);stroke-width:7}
+.ac-focus-ring{stroke:var(--ac-focus);stroke-width:3}
+.ac-table-wrap{max-width:100%;overflow-x:auto;border-radius:4px}
+.ac-table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+.ac-table caption{text-align:start;font-weight:600;padding:0 0 0.5em}
+.ac-table th,.ac-table td{padding:0.375em 0.75em;border-bottom:1px solid var(--ac-axis);text-align:end}
+.ac-table th[scope="row"],.ac-table thead th:first-child{text-align:start}
+.ac-table thead th{border-bottom-width:2px}
 .ac-plot>svg{display:block;width:100%;height:auto;overflow:visible}
 .ac-tick{fill:var(--ac-muted);font-size:0.875em}
 .ac-axis-label{fill:var(--ac-text);font-size:0.875em;font-weight:600}
