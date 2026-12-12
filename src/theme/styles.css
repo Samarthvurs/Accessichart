@@ -1,6 +1,0 @@
-/* accessichart styles. All selectors use the ac- prefix. Themes and focus styles arrive in M2/M3. */
-.ac-chart {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-}
