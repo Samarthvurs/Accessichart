@@ -2,9 +2,11 @@
 
 **Product:** Accessichart 0.1.0 and its demo site
 **Target:** WCAG 2.2 level AA
-**Auditor:** TODO (author's name)
+**Auditor:** Samarth Veeraraje Urs
 **Dates:** Automated checks 2026-12-12 to 2026-12-13. Manual checks TODO.
 
+> How to run each check step by step: [how-to-test.md](how-to-test.md).
+>
 > Rule for this report: only real, measured results. Every field marked **TODO** is for the author to fill in after testing. Nothing here is estimated.
 
 ## 1. Summary
