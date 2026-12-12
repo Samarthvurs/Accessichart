@@ -1,5 +1,6 @@
-import { copyFile, mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
+import { STYLES } from "./src/theme/styles";
 
 export default defineConfig({
   entry: ["src/index.ts"],
@@ -10,8 +11,9 @@ export default defineConfig({
   target: "es2020",
   treeshake: true,
   // Ship the stylesheet as a standalone file for strict-CSP setups (SPEC section 5, API rules).
+  // It is generated from the theme tokens, the same source the injected <style> uses.
   onSuccess: async () => {
     await mkdir("dist", { recursive: true });
-    await copyFile("src/theme/styles.css", "dist/styles.css");
+    await writeFile("dist/styles.css", STYLES);
   },
 });
